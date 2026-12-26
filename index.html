@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>HELP LINK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101827;
+  color:white;
+  padding:20px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#ff4949}
+button{
+  border:0;
+  border-radius:12px;
+  padding:14px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.lang{background:#26364d;color:white}
+.welcome{color:#b8c5d6}
+.sos{
+  width:190px;height:190px;
+  border-radius:50%;
+  background:#e52e3e;
+  color:white;
+  font-size:30px;
+  display:block;
+  margin:35px auto;
+  border:9px solid #572c3c;
+  box-shadow:0 0 35px #e52e3e55;
+}
+.subtitle{text-align:center;color:#bdc9d8}
+.cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:30px;
+}
+.card{
+  background:#202e43;
+  padding:22px 12px;
+  border-radius:16px;
+  text-align:center;
+  cursor:pointer;
+}
+.card .emoji{font-size:30px}
+.card h3{font-size:16px}
+.card p{font-size:12px;color:#bdc9d8}
+.info{
+  background:#202e43;
+  padding:18px;
+  border-radius:14px;
+  margin-top:25px;
+  color:#cbd5e1;
+  font-size:13px;
+  line-height:1.6;
+}
+footer{text-align:center;color:#8292a8;margin-top:30px;font-size:12px}
+#panel{
+  display:none;
+  background:#202e43;
+  padding:18px;
+  border-radius:16px;
+  margin-top:20px;
+}
+#panel button{margin-top:10px;background:#334762;color:white}
+input{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:0;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HELP <span>LINK</span></div>
+  <button class="lang" onclick="toggleLang()">हिंदी</button>
+</header>
+
+<h2 id="welcome">Your safety matters.</h2>
+<p class="welcome" id="desc">
+Help is closer than you think.
+</p>
+
+<button class="sos" onclick="sos()">SOS</button>
+<p class="subtitle" id="sosText">Emergency Help</p>
+
+<div class="cards">
+
+  <div class="card" onclick="chat()">
+    <div class="emoji">💬</div>
+    <h3 id="chatTitle">Offline Chat</h3>
+    <p id="chatDesc">Nearby communication</p>
+  </div>
+
+  <div class="card" onclick="guide()">
+    <div class="emoji">🛡️</div>
+    <h3 id="guideTitle">Safety Guide</h3>
+    <p id="guideDesc">Emergency information</p>
+  </div>
+
+  <div class="card" onclick="locationInfo()">
+    <div class="emoji">📍</div>
+    <h3 id="locationTitle">My Location</h3>
+    <p id="locationDesc">Location assistance</p>
+  </div>
+
+  <div class="card" onclick="about()">
+    <div class="emoji">ℹ️</div>
+    <h3 id="aboutTitle">About Us</h3>
+    <p>HELP LINK</p>
+  </div>
+
+</div>
+
+<div id="panel"></div>
+
+<div class="info" id="notice">
+  ⚠️ This is an early prototype.
+  SOS and offline communication are not
+  connected yet. For real emergencies in
+  India, call 112 when possible.
+</div>
+
+<footer>HELP LINK • Together for safety ❤️</footer>
+
+<script>
+let hindi=false;
+
+function toggleLang(){
+ hindi=!hindi;
+ document.querySelector(".lang").innerText=
+ hindi?"English":"हिंदी";
+ document.getElementById("welcome").innerText=
+ hindi?"आपकी सुरक्षा जरूरी है।":"Your safety matters.";
+ document.getElementById("desc").innerText=
+ hindi?"मदद आपके करीब हो सकती है।":"Help is closer than you think.";
+ document.getElementById("sosText").innerText=
+ hindi?"आपातकालीन मदद":"Emergency Help";
+ document.getElementById("chatTitle").innerText=
+ hindi?"ऑफलाइन चैट":"Offline Chat";
+ document.getElementById("guideTitle").innerText=
+ hindi?"सुरक्षा गाइड":"Safety Guide";
+ document.getElementById("locationTitle").innerText=
+ hindi?"मेरी लोकेशन":"My Location";
+ document.getElementById("aboutTitle").innerText=
+ hindi?"हमारे बारे में":"About Us";
+ document.getElementById("chatDesc").innerText=
+ hindi?"आस-पास संदेश":"Nearby communication";
+ document.getElementById("guideDesc").innerText=
+ hindi?"आपातकालीन जानकारी":"Emergency information";
+ document.getElementById("locationDesc").innerText=
+ hindi?"लोकेशन सहायता":"Location assistance";
+}
+
+function sos(){
+ let ok=confirm(hindi?
+ "यह केवल डेमो है। कोई SOS संदेश नहीं भेजा जाएगा।":
+ "This is a demo. No SOS message will be sent.");
+ if(ok) alert(hindi?
+ "आपातकालीन डेमो। वास्तविक मदद के लिए 112 पर कॉल करें।":
+ "Demo only. Call 112 for real emergency help.");
+}
+
+function chat(){
+ let p=document.getElementById("panel");
+ p.style.display="block";
+ p.innerHTML=`
+ <h3>${hindi?"ऑफलाइन चैट डेमो":"Offline Chat Demo"}</h3>
+ <p>${hindi?"यह अभी केवल इसी फोन पर काम करता है।":"This currently works only on this phone."}</p>
+ <div id="messages"></div>
+ <input id="msg" placeholder="${hindi?"संदेश लिखें":"Write a message"}">
+ <button onclick="sendMsg()">${hindi?"भेजें":"Send"}</button>`;
+}
+
+function sendMsg(){
+ let input=document.getElementById("msg");
+ if(!input.value.trim())return;
+ let m=document.getElementById("messages");
+ let d=document.createElement("p");
+ d.innerText="You: "+input.value;
+ m.appendChild(d);
+ input.value="";
+}
+
+function guide(){
+ let p=document.getElementById("panel");
+ p.style.display="block";
+ p.innerHTML=`
+ <h3>${hindi?"सुरक्षा गाइड":"Safety Guide"}</h3>
+ <p>${hindi?
+ "• सुरक्षित जगह पर जाएं।<br>• भरोसेमंद व्यक्ति को बताएं।<br>• भारत में आपातकाल के लिए 112 पर कॉल करें।":
+ "• Move to a safer place.<br>• Contact someone you trust.<br>• In India, call 112 for emergencies."}
+ </p>`;
+}
+
+function locationInfo(){
+ let p=document.getElementById("panel");
+ p.style.display="block";
+ p.innerHTML="<h3>Location</h3><p>Location sharing will be added in a future version. GPS permission is required.</p>";
+}
+
+function about(){
+ let p=document.getElementById("panel");
+ p.style.display="block";
+ p.innerHTML="<h3>HELP LINK</h3><p>Safety and communication for everyone.</p>";
+}
+</script>
+
+</body>
+</html>
